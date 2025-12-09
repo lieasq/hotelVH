@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veridian Haven</title>
+
+    <!-- Fonts (твои шрифты) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ТВОИ ПЕРЕМЕННЫЕ ДЛЯ ЦВЕТОВ И ШРИФТОВ --- */
+        :root {
+            --navy: #293447; /* Темно-синий */
+            --gold: #b58b5b; /* Золотистый */
+            --soft: #f5f3f1; /* Мягкий, светлый */
+            --accent: #e9efe9; /* Акцентный, зеленоватый */
+            --dark-overlay: rgba(17, 24, 34, 0.45); /* Темный оверлей */
+        }
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #111;
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* --- КОНЕЦ ТВОИХ ПЕРЕМЕННЫХ --- */
+
+        /* --- Стилизация Первого Экрана (Hero Section) --- */
+        .hero-section {
+            /* Замени 'background.jpg' на реальное имя вашего файла! */
+            background-image: url('https://i.pinimg.com/1200x/6c/49/7a/6c497a85c50f6a35ed975e557c6a63dc.jpg'); 
+            background-size: cover;
+            background-position: center;
+            height: 100vh; /* Полная высота экрана */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Центрируем контент по вертикали */
+            align-items: center; /* Центрируем контент по горизонтали */
+            text-align: center;
+            color: #fff; /* Белый текст */
+            position: relative; /* Для наложения оверлея */
+            padding: 0 5%; /* Отступы по бокам */
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--dark-overlay); /* Используем твой оверлей */
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif; /* Твой основной шрифт заголовка */
+            font-size: clamp(36px, 7vw, 60px); /* Адаптивный размер шрифта */
+            font-weight: 900; /* Жирный вес */
+            margin-bottom: 20px;
+            position: relative; /* Чтобы был поверх оверлея */z-index: 2;
+            line-height: 1.2; /* Уменьшаем межстрочный интервал */
+        }
+
+        .hero-subtitle {
+            font-size: clamp(16px, 2.5vw, 22px); /* Адаптивный размер шрифта */
+            line-height: 1.6;
+            max-width: 600px; /* Ограничиваем ширину текста */
+            font-weight: 300; /* Легкий вес шрифта */
+            position: relative;
+            z-index: 2;
+        }
+        /* --- КОНЕЦ СТИЛИЗАЦИИ ПЕРВОГО ЭКРАНА --- */
+
+        /* --- Стили для Шапки (Меню) --- */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: rgba(0, 0, 0, 0.5); /* Полупрозрачный черный фон */
+            position: absolute;
+            width: 90%;
+            top: 0;
+            left: 5%;
+            z-index: 10;
+        }
+
+        .header-logo {
+            font-family: 'Playfair Display', serif; /* Шрифтом заголовка */
+            font-size: 20px;
+            font-weight: 700; /* Средняя жирность */
+            color: #fff; /* Белый текст */
+        }
+
+        .header-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px; /* Чуть большее расстояние */
+        }
+
+        .header-menu-item {
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px; /* Чуть больше шрифт */
+            font-weight: 400; /* Обычный вес */
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: opacity 0.3s ease; /* Плавное изменение прозрачности */
+        }
+        .header-menu-item:hover {
+            opacity: 0.8; /* Легкое затемнение при наведении */
+        }
+
+        /* Стили для кнопки "Забронировать" в шапке */
+        .header-button {
+            background-color: var(--gold); /* Твой золотистый цвет */
+            color: #fff;
+            padding: 12px 24px; /* Чуть больше padding */
+            border: none;
+            border-radius: 6px; /* Чуть больше скругление */
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600; /* Более жирный */
+            transition: background-color 0.3s ease;
+            font-family: "Inter", sans-serif; /* Шрифт Inter */
+        }
+
+        .header-button:hover {background-color: #a0754a; /* Чуть темнее золотой при наведении */
+        }
+        /* --- КОНЕЦ СТИЛЕЙ ШАПКИ --- */
+
+
+        /* --- Раздел "Категории номеров" --- */
+        .categories-section {
+            padding: 80px 5%;
+            text-align: center;
+            background-color: var(--soft); /* Используем твой мягкий фон */
+        }
+
+        .categories-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 5vw, 42px); /* Адаптивный размер */
+            font-weight: 700; /* Средне-жирный */
+            margin-bottom: 15px;
+            color: var(--navy); /* Твой темно-синий */
+        }
+
+        .categories-subtitle {
+            font-size: clamp(16px, 2vw, 20px); /* Адаптивный размер */
+            color: #666; /* Серый текст */
+            margin-bottom: 50px;
+            font-weight: 300; /* Легкий вес */
+        }
+
+        .category-card {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 60px; /* Чуть больше отступ */
+            max-width: 960px; /* Чуть шире */
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+        }
+        .category-card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .category-image {
+            width: 50%;
+            border-radius: 12px; /* Чуть больше скругление */
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Легкая тень */
+        }
+
+        .category-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .category-content {
+            width: 50%;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 4vw, 30px); /* Адаптивный размер */
+            font-weight: 700; /* Средне-жирный */
+            margin-bottom: 15px;
+            color: var(--navy); /* Твой темно-синий */
+        }
+
+        .category-description {
+            font-size: clamp(14px, 2vw, 16px); /* Адаптивный размер */
+            line-height: 1.7; /* Чуть больше межстрочный интервал */
+            margin-bottom: 30px;
+            font-weight: 300; /* Легкий вес */
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Стили для кнопки "Подробнее" */
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--navy); /* Твой темно-синий */
+            border: 2px solid var(--navy); /* Твой темно-синий, толще */
+            padding: 12px 25px;
+            border-radius: 6px; /* Чуть больше скругление */
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600; /* Более жирный */
+            transition: all 0.3s ease;
+            font-family: "Inter", sans-serif; /* Шрифт Inter */
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--navy); /* Темно-синий фон при наведении */
+            color: #fff; /* Белый текст */
+        }
+
+        /* Стили для кнопки "Забронировать" */
+        .btn-primary {
+            background-color: var(--gold); /* Твой золотистый */
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px; /* Чуть больше скругление */
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600; /* Более жирный */
+            transition: background-color 0.3s ease;
+            font-family: "Inter", sans-serif; /* Шрифт Inter */
+        }
+
+        .btn-primary:hover {
+            background-color: #a0754a; /* Чуть темнее золотой */
+        }
+        /* --- КОНЕЦ СТИЛЕЙ КАТЕГОРИЙ НОМЕРОВ --- */
+
+
+        /* --- Футер (Контакты и карта) --- */
+        .footer-section {
+            background-color: var(--navy); /* Твой темно-синий */
+            color: var(--soft); /* Твой мягкий, светлый */
+            padding: 50px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .footer-contacts {
+            width: 50%;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--gold); /* Твой золотой */
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 300; /* Легкий вес */
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .social-links a:hover {
+            color: var(--gold); /* Золотой при наведении */
+        }
+        .social-links i { /* Предполагаемые иконки соцсетей */
+            font-size: 24px;
+            color: var(--soft);
+        }
+
+        .footer-map {
+            width: 50%;
+            display: flex;
+            justify-content: flex-end; /* Сдвигаем карту вправо */
+        }
+
+        .map-container {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            background-color: #ccc; /* Заглушка для карты */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            border-radius: 12px; /* Скругление */
+            font-family: "Inter", sans-serif;
+        }
+
+        /* --- Адаптивность --- */
+        @media (max-width: 992px) { /* Для планшетов */
+            .category-card {
+                flex-direction: column;
+                gap: 20px;
+                margin-bottom: 40px;
+            }
+            .category-card.reverse {
+                flex-direction: column;
+            }
+            .category-image, .category-content {
+                width: 100%;
+            }
+            .footer-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-contacts, .footer-map {
+                width: 100%;
+                text-align: center;
+            }
+            .footer-map {
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 768px) { /* Для телефонов */
+            .header-container {
+                flex-direction: column;
+                padding: 15px 5%;
+            }
+            .header-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 15px;
+                gap: 15px; /* Меньше разрыв */
+            }
+            .hero-title { font-size: 36px; }
+            .hero-subtitle { font-size: 16px; }
+            .categories-title { font-size: 32px; }
+            .categories-subtitle { font-size: 16px; }
+            .category-title { font-size: 26px; }
+            .category-description { font-size: 15px; }
+            .buttons-container { justify-content: center; }
+            .footer-title { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header-container">
+        <div class="header-logo">Veridian Haven</div>
+        <nav class="header-menu">
+            <!-- Эти пункты меню теперь не ведут никуда, но можно добавить href="#" если нужно -->
+            <a href="#" class="header-menu-item">Дата заезда - Дата выезда</a>
+            <a href="#" class="header-menu-item">Количество гостей</a>
+            <!-- Кнопка, которая теперь не ведет никуда -->
+            <button class="header-button">Забронировать</button>
+        </nav>
+    </header>
+
+    <!-- Главный экран (Hero Section) -->
+    <section class="hero-section">
+        <h1 class="hero-title">Позвольте себе достойный сервис</h1>
+        <p class="hero-subtitle">Комфортабельные номера со свежим дизайнерским ремонтом, балконами, кухнями, спальной и гостиной зонами</p>
+    </section>
+
+    <!-- Раздел "Категории номеров" -->
+    <section class="categories-section">
+        <h2 class="categories-title">Категории номеров</h2>
+        <p class="categories-subtitle">В Veridian Haven каждый найдет свой уютный уголок</p>
+
+        <!-- Карточка номера "Студия Классик" -->
+        <div class="category-card">
+            <div class="category-image">
+                <!-- ЗАМЕНИТЬ 'room_classic.jpg' НА ПУТЬ К ВАШЕЙ КАРТИНКЕ -->
+                <img src="https://i.pinimg.com/1200x/18/60/4f/18604f90ba8d5a12697c048bc01c40ad.jpg" alt="Студия Классик"> 
+            </div>
+            <div class="category-content">
+                <h3 class="category-title">Студия Классик</h3>
+                <p class="category-description">
+                    Студия Классик предлагает своим гостям максимум комфорта. В номере предусмотрены три зоны: кухня, гостиная и спальня, что позволяет комфортно разместить до четырех человек. Различные варианты вида из номера (на парк Дендрарий, на бассейн или внутренний двор) позволят каждому выбрать что-то по душе.
+                </p>
+                <div class="buttons-container">
+                    <!-- Кнопка "Подробнее" (Без ссылки) -->
+                    <button class="btn-secondary">Подробнее</button><!-- Кнопка "Забронировать" (Без ссылки) -->
+                    <button class="btn-primary">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка номера "Студия с террасой" (обратная ориентация) -->
+        <div class="category-card reverse">
+            <div class="category-image">
+                <!-- ЗАМЕНИТЬ 'room_terrace.jpg' НА ПУТЬ К ВАШЕЙ КАРТИНКЕ -->
+                <img src="https://i.pinimg.com/1200x/74/47/dc/7447dc39dc6c3850807f1a668b077138.jpg" alt="Студия с террасой"> 
+            </div>
+            <div class="category-content">
+                <h3 class="category-title">Студия с террасой</h3>
+                <p class="category-description">
+                    Погрузитесь в атмосферу курортной жизни, остановившись в «Студии с террасой». Этот однокомнатный номер идеально подходит для тех, кто хочет быть в центре событий, наслаждаясь легким доступом к бассейну и всем удобствам отеля. Просторная терраса, удобная мебель и множество дополнительных удобств создают идеальные условия для отдыха.
+                </p>
+                <div class="buttons-container">
+                    <!-- Кнопка "Подробнее" (Без ссылки) -->
+                    <button class="btn-secondary">Подробнее</button>
+                    <!-- Кнопка "Забронировать" (Без ссылки) -->
+                    <button class="btn-primary">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка номера "Инста студия" -->
+        <div class="category-card">
+            <div class="category-image">
+                <!-- ЗАМЕНИТЬ 'room_insta.jpg' НА ПУТЬ К ВАШЕЙ КАРТИНКЕ -->
+                <img src="https://i.pinimg.com/1200x/fc/97/11/fc971178a3db427fb3a727b0877d9bc2.jpg" alt="Инста студия"> 
+            </div>
+            <div class="category-content">
+                <h3 class="category-title">Инста студия</h3>
+                <p class="category-description">
+                    Инста Студия – идеальное решение для романтического отдыха или путешествия вдвоем. Номер с авторским дизайном, продуманным до мелочей, оснащен кухней, ванной комнатой с тропическим душем и спальней с кроватью King Size. Балкон с видом на бассейн или вечернего отдыха.
+                </p>
+                <div class="buttons-container">
+                    <!-- Кнопка "Подробнее" (Без ссылки) -->
+                    <button class="btn-secondary">Подробнее</button>
+                    <!-- Кнопка "Забронировать" (Без ссылки) -->
+                    <button class="btn-primary">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка номера "Студия комфорт" (обратная ориентация) -->
+        <div class="category-card reverse">
+            <div class="category-image">
+                <!-- ЗАМЕНИТЬ 'room_comfort.jpg' НА ПУТЬ К ВАШЕЙ КАРТИНКЕ -->
+                <img src="https://i.pinimg.com/736x/db/a1/20/dba1200c7a6327d6797c35a2bb91c022.jpg" alt="Студия комфорт"> 
+            </div>
+            <div class="category-content">
+                <h3 class="category-title">Студия комфорт</h3>
+                <p class="category-description">
+                    Для семейного отдыха идеально подойдет Студия Комфорт с просторной террасой на крыше. Номер включает четыре зоны: прихожую, кухню, гостиную с раскладным диваном и спальню с двуспальной кроватью. Вместимость до 4 человек для семей или небольших компаний. Балкон с видом на дендрарий или балконом с видом на бассейн. Номер включает гостиную с раскладным диваном и спальню с двуспальной кроватью, что делает его лучшим выбором для комфортного отдыха.
+                </p>
+                <div class="buttons-container">
+                    <!-- Кнопка "Подробнее" (Без ссылки) -->
+                    <button class="btn-secondary">Подробнее</button>
+                    <!-- Кнопка "Забронировать" (Без ссылки) -->
+                    <button class="btn-primary">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка номера "Делюкс" -->
+        <div class="category-card">
+            <div class="category-image">
+                <!-- ЗАМЕНИТЬ 'room_deluxe.jpg' НА ПУТЬ К ВАШЕЙ КАРТИНКЕ -->
+                <img src="https://i.pinimg.com/736x/b3/17/45/b31745370cea5246c113f0ba864b8439.jpg" alt="Делюкс"> 
+            </div>
+            <div class="category-content">
+                <h3 class="category-title">Делюкс</h3>
+                <p class="category-description">
+                    Номер Делюкс предлагает идеальный баланс между функциональностью и уютом. Просторная комната площадью 35 кв.м с кухонной зоной, гостиной и балконом с видом на бассейн. В номере предусмотрена большая кровать и разделение на гостиную и спальную зоны, что позволяет комфортно разместить до 4 человек.
+                </p>
+                <div class="buttons-container">
+                    <!-- Кнопка "Подробнее" (Без ссылки) -->
+                    <button class="btn-secondary">Подробнее</button>
+                    <!-- Кнопка "Забронировать" (Без ссылки) -->
+                    <button class="btn-primary">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка номера "Люкс" (обратная ориентация) -->
+        <div class="category-card reverse">
+            <div class="category-image">
+                <!-- ЗАМЕНИТЬ 'room_lux.jpg' НА ПУТЬ К ВАШЕЙ КАРТИНКЕ -->
+                <img src="https://i.pinimg.com/736x/91/12/41/911241757290d183962c91043357ed7b.jpg" alt="Люкс"> 
+            </div>
+            <div class="category-content">
+                <h3 class="category-title">Люкс</h3>
+                <p class="category-description">
+                    Люкс – это максимальный комфорт и свобода движений. Двухкомнатные номера с отдельным выходом к бассейну или уединенные номера с большой террасой с видом на красивый пейзаж, подходят для размещения до 5 человек. Просторная спальня и гардеробная комната обеспечат комфортное проживание для всей семьи или компании друзей.
+                </p>
+                <div class="buttons-container">
+                    <!-- Кнопка "Подробнее" (Без ссылки) -->
+                    <button class="btn-secondary">Подробнее</button>
+                    <!-- Кнопка "Забронировать" (Без ссылки) -->
+                    <button class="btn-primary">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Футер (Контакты и карта) -->
+    <footer class="footer-section">
+        <div class="footer-contacts">
+            <h3 class="footer-title">Контакты</h3>
+            <div class="contact-info">
+                <p>+7 990-123-4567</p>
+                <p>г. Сочи</p>
+                <p>ул. Приморская 1</p>
+                <p>info@vhhotel.ru</p>
+            </div>
+            <div class="social-links">
+                <a href="#" style="background:#fff; color:var(--navy); padding:8px; border-radius:6px; text-decoration:none; font-weight:600;">VK</a>
+            <a href="#" style="background:#fff; color:var(--navy); padding:8px; border-radius:6px; text-decoration:none; font-weight:600;">IG</a>
+            </div>
+        </div>
+        <div class="footer-map">
+            <div class="map-container">
+                <img src="https://img.ixbt.site/live/images/original/08/11/28/2025/03/25/4607014391.png" alt="map" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Если захочешь добавить иконки соцсетей, раскомментируй эту строку и добавь нужные классы для иконок -->
+    <!-- <script src="https://kit.fontawesome.com/ВАШ_ID_FONT_AWESOME.js" crossorigin="anonymous"></script> -->
+
+</body>
+</html>
